@@ -1,6 +1,7 @@
 
 package com.akshit.healthcareassistant.controller;
 
+import com.akshit.healthcareassistant.dto.PolicyAnswerResponse;
 import com.akshit.healthcareassistant.service.AiService;
 import com.akshit.healthcareassistant.service.PolicyDocumentService;
 import com.akshit.healthcareassistant.service.PolicyIngestionService;
@@ -52,7 +53,7 @@ public class AiController {
     }
 
     @PostMapping("/policy/ask")
-    public String retrievePolicy(@RequestBody ChatRequest request) {
+    public PolicyAnswerResponse retrievePolicy(@RequestBody ChatRequest request) {
         return aiService.askPolicyQuestion(request.question);
     }
 

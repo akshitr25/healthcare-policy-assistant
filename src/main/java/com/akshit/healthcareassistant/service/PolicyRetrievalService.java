@@ -19,9 +19,12 @@ public class PolicyRetrievalService {
         SearchRequest searchRequest = SearchRequest.builder()
                 .query(question)
                 .topK(3)
+                .similarityThreshold(0.65)
                 .build();
 
         List<Document> results = vectorStore.similaritySearch(searchRequest);
+        if(results.isEmpty())
+            return List.of();
 
         for (Document document : results) {
             System.out.println("Retrieved content: " + document.getText());
